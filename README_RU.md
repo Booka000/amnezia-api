@@ -204,6 +204,8 @@ curl -X PATCH "https://vpn.example.com/clients" \
 
 ## Конфигурация
 
+Встроенный Docker CLI автоматически согласовывает версию API с Docker daemon на хосте.
+
 | Переменная | Описание |
 | --- | --- |
 | `FASTIFY_ROUTES` | Адрес Fastify в формате `host:port` |
@@ -218,7 +220,6 @@ curl -X PATCH "https://vpn.example.com/clients" \
 | `SERVER_PUBLIC_HOST` | Публичный домен для сгенерированных endpoint (используется для TLS) |
 | `LETSENCRYPT_EMAIL` | Email для сертификата Let's Encrypt (используется `setup.sh`) |
 | `DOCKER_GID` | ID группы Docker socket в Docker-режиме |
-| `DOCKER_API_VERSION` | Версия Docker Engine API |
 | `AMNEZIA_API_VERSION` | Тег GHCR-образа для `docker-compose.ghcr.yml`; по умолчанию `latest` |
 
 ## Безопасность

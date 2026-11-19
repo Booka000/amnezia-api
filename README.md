@@ -223,7 +223,7 @@ curl -X PATCH "https://vpn.example.com/clients" \
 
 ## Configuration
 
-The installer creates `.env` from `.env.example` and fills the most important values automatically.
+The installer creates `.env` from `.env.example` and fills the most important values automatically. The bundled Docker CLI automatically negotiates the API version with the host daemon.
 
 | Variable | Description |
 | --- | --- |
@@ -239,7 +239,6 @@ The installer creates `.env` from `.env.example` and fills the most important va
 | `SERVER_PUBLIC_HOST` | Public domain placed into generated endpoints (used for TLS) |
 | `LETSENCRYPT_EMAIL` | Email for the Let's Encrypt certificate (used by `setup.sh`) |
 | `DOCKER_GID` | Docker socket group ID used by Docker mode |
-| `DOCKER_API_VERSION` | Docker Engine API version used by the bundled CLI |
 | `AMNEZIA_API_VERSION` | GHCR image tag used by `docker-compose.ghcr.yml`; defaults to `latest` |
 
 ## Security

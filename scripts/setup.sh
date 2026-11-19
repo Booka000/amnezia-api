@@ -137,6 +137,19 @@ upsert_env_var() {
   ' "$ENV_FILE" > "$ENV_FILE.tmp" && mv "$ENV_FILE.tmp" "$ENV_FILE"
 }
 
+# Удаляет переменную из .env файла
+remove_env_var() {
+  local key="$1"
+
+  [ ! -f "$ENV_FILE" ] && return 0
+
+  awk -v k="$key" '
+    /^[ \t]*#/ { print; next }
+    $0 ~ "^[ \\t]*" k "[ \\t]*=" { next }
+    { print }
+  ' "$ENV_FILE" > "$ENV_FILE.tmp" && mv "$ENV_FILE.tmp" "$ENV_FILE"
+}
+
 # Получает значение переменной из .env файла
 get_env_var() {
   local key="$1"
@@ -381,22 +394,7 @@ setup_env() {
     fi
   fi
 
-  local current_docker_api detected_api
-  current_docker_api="$(get_env_var DOCKER_API_VERSION)"
-
-  if [ -z "$current_docker_api" ] || echo "$current_docker_api" | grep -qiE '^\s*change-me\s*$'; then
-    detected_api=""
-
-    if command -v docker >/dev/null 2>&1; then
-      detected_api="$(docker version --format '{{.Server.APIVersion}}' 2>/dev/null || true)"
-    fi
-
-    if echo "$detected_api" | grep -qE '^[0-9]+\.[0-9]+$'; then
-      upsert_env_var DOCKER_API_VERSION "$detected_api"
-    else
-      upsert_env_var DOCKER_API_VERSION "1.41"
-    fi
-  fi
+  remove_env_var DOCKER_API_VERSION
   
   # Регион сервера
   local current_region input_region
